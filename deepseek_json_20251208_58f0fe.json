@@ -1,0 +1,17 @@
+{
+  "name": "koora-direct",
+  "version": "1.0.0",
+  "description": "تطبيق كورة مباشر - نتائج المباريات",
+  "main": "index.html",
+  "scripts": {
+    "dev": "serve .",
+    "start": "serve .",
+    "build": "echo 'No build step required for static site'"
+  },
+  "dependencies": {
+    "serve": "^14.0.0"
+  },
+  "keywords": ["football", "scores", "arabic", "sports"],
+  "author": "Koora Direct",
+  "license": "MIT"
+}

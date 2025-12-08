@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كورة مباشر - نتائج المباريات الحية</title>
+    
+    <!-- روابط التصميم -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- أيقونة الموقع -->
+    <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/919/919830.png">
+</head>
+<body>
+
+    <!-- الرأس الرئيسي -->
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-futbol"></i>
+                <strong>كورة مباشر</strong>
+                <span class="badge bg-warning">تجريبي</span>
+            </a>
+            
+            <div class="text-white">
+                <i class="fas fa-clock"></i>
+                <span id="current-time">--:--:--</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- شريط التنقل -->
+    <div class="nav-tabs">
+        <div class="container">
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('live')">
+                    <i class="fas fa-play-circle"></i> مباشر
+                </button>
+                <button class="tab" onclick="showTab('today')">
+                    <i class="fas fa-calendar-day"></i> اليوم
+                </button>
+                <button class="tab" onclick="showTab('leagues')">
+                    <i class="fas fa-trophy"></i> الدوريات
+                </button>
+                <button class="tab" onclick="showTab('teams')">
+                    <i class="fas fa-users"></i> الفرق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container my-4">
+        
+        <!-- قسم المباريات المباشرة -->
+        <section id="live-tab" class="tab-content active">
+            <h2 class="section-title">
+                <i class="fas fa-broadcast-tower text-danger"></i>
+                المباريات المباشرة الآن
+            </h2>
+            
+            <div class="live-matches" id="live-matches">
+                <!-- هنا سيتم عرض المباريات المباشرة -->
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>جاري تحميل المباريات المباشرة...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم مباريات اليوم -->
+        <section id="today-tab" class="tab-content">
+            <h2 class="section-title">
+                <i class="fas fa-calendar-alt text-primary"></i>
+                مباريات اليوم
+            </h2>
+            
+            <div class="date-selector">
+                <button class="btn-date prev">
+                    <i class="fas fa-chevron-right"></i> أمس
+                </button>
+                <span class="current-date">السبت 20 يناير 2024</span>
+                <button class="btn-date next">
+                    غداً <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+            
+            <div class="today-matches" id="today-matches">
+                <!-- هنا سيتم عرض مباريات اليوم -->
+            </div>
+        </section>
+
+        <!-- قسم الدوريات -->
+        <section id="leagues-tab" class="tab-content">
+            <h2 class="section-title">
+                <i class="fas fa-trophy text-warning"></i>
+                جدول الدوريات
+            </h2>
+            
+            <div class="league-filters">
+                <button class="league-filter active" data-league="all">الكل</button>
+                <button class="league-filter" data-league="saudi">السعودي</button>
+                <button class="league-filter" data-league="egypt">المصري</button>
+                <button class="league-filter" data-league="premier">الإنجليزي</button>
+                <button class="league-filter" data-league="laliga">الإسباني</button>
+            </div>
+            
+            <div class="league-table-container">
+                <table class="league-table" id="league-table">
+                    <!-- هنا سيتم عرض جدول الدوري -->
+                </table>
+            </div>
+        </section>
+
+        <!-- قسم الفرق -->
+        <section id="teams-tab" class="tab-content">
+            <h2 class="section-title">
+                <i class="fas fa-users text-success"></i>
+                أشهر الفرق
+            </h2>
+            
+            <div class="teams-grid" id="teams-grid">
+                <!-- هنا سيتم عرض الفرق -->
+            </div>
+        </section>
+
+        <!-- إشعار تجريبي -->
+        <div class="alert alert-info">
+            <div class="alert-icon">
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <div class="alert-content">
+                <h5>تطبيق تجريبي - النسخة 1.0</h5>
+                <p>هذا تطبيق تجريبي، البيانات المعروضة هي بيانات تجريبية لأغراض الاختبار.</p>
+                <button class="btn btn-sm btn-warning" onclick="giveFeedback()">
+                    <i class="fas fa-comment-medical"></i> إرسال ملاحظات
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- التذييل (Footer) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>⚽ كورة مباشر</h5>
+                    <p>تطبيق عربي مجاني لمتابعة كرة القدم بنتائج مباشرة ومواعيد المباريات.</p>
+                    <div class="tech-badges">
+                        <span class="badge">HTML</span>
+                        <span class="badge">CSS</span>
+                        <span class="badge">JavaScript</span>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <h5>روابط سريعة</h5>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-home"></i> الرئيسية</a></li>
+                        <li><a href="#"><i class="fas fa-calendar"></i> المواعيد</a></li>
+                        <li><a href="#"><i class="fas fa-table"></i> الجداول</a></li>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> المساعدة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-4">
+                    <h5>معلومات التواصل</h5>
+                    <p>
+                        <i class="fas fa-envelope"></i>
+                        support@koora-direct.com
+                    </p>
+                    <p>
+                        <i class="fas fa-bug"></i>
+                        <a href="#" class="text-white">الإبلاغ عن خطأ</a>
+                    </p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <hr>
+            
+            <div class="footer-bottom">
+                <p>© 2024 كورة مباشر - جميع الحقوق محفوظة</p>
+                <p class="version">الإصدار: 1.0.0 | آخر تحديث: اليوم</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر المشاركة -->
+    <button class="share-btn" onclick="shareApp()">
+        <i class="fas fa-share-alt"></i>
+    </button>
+
+    <!-- نافذة الملاحظات -->
+    <div class="feedback-modal" id="feedbackModal">
+        <div class="modal-content">
+            <h3><i class="fas fa-comment-medical"></i> ملاحظاتك تهمنا!</h3>
+            <textarea placeholder="أخبرنا برأيك في التطبيق..."></textarea>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="sendFeedback()">إرسال</button>
+                <button class="btn btn-secondary" onclick="closeFeedback()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- روابط JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
